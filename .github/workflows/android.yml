@@ -29,6 +29,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html manifest.json service-worker.js www/
+          node -e "const fs=require('fs'); const p=require('./capacitor.config.json'); p.webDir='www'; fs.writeFileSync('./capacitor.config.json', JSON.stringify(p,null,2));"
+
       - name: Add Android platform
         run: npx cap add android
 
