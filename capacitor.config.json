@@ -1,0 +1,6 @@
+{
+  "appId": "com.zma.pos",
+  "appName": "ZMAPOS",
+  "webDir": ".",
+  "server": { "androidScheme": "https" }
+}

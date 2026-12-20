@@ -1,0 +1,10 @@
+{
+  "name": "ZMAPOS POS v4.1.0",
+  "short_name": "ZMAPOS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#102e5b",
+  "icons": [{"src":"./assets/zmapos-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],
+  "version": "4.1.0"
+}

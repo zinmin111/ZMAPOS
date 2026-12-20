@@ -1,0 +1,58 @@
+{
+  "name": "zmapos",
+  "version": "4.1.0",
+  "private": true,
+  "description": "ZMAPOS POS with inventory purchasing and expense tracking",
+  "scripts": {
+    "start": "npx serve .",
+    "web": "npx serve .",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android && node scripts/set-android-version.js",
+    "android:open": "npx cap open android",
+    "desktop:dev": "electron .",
+    "desktop:build": "electron-builder",
+    "android:build:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "desktop:build:win": "electron-builder --win nsis portable",
+    "check": "node scripts/check-inline.js",
+    "check:project": "node scripts/check-project.js",
+    "check:all": "npm run check && npm run check:project && node --check electron-main.cjs && node --check service-worker.js && node --check scripts/set-android-version.js"
+  },
+  "main": "electron-main.cjs",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.zma.pos",
+    "productName": "ZMAPOS",
+    "files": [
+      "index.html",
+      "manifest.json",
+      "service-worker.js",
+      "electron-main.cjs",
+      "supabase_schema.sql",
+      "package.json",
+      "scripts/**/*",
+      "README*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "ZMAPOS-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}
